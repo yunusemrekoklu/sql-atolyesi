@@ -11,7 +11,6 @@ import { SertifikaIndirButonu } from "@/components/print/SertifikaIndirButonu";
  */
 export function SertifikaKartiVeIndir({
   ad,
-  kursSatiri,
   tarih,
   id,
   arkaPlan,
@@ -19,10 +18,9 @@ export function SertifikaKartiVeIndir({
   dosyaAdi,
 }: {
   ad: string;
-  kursSatiri: string;
   tarih: string;
   id: string;
-  arkaPlan?: string;
+  arkaPlan: string;
   altinTema?: boolean;
   dosyaAdi: string;
 }) {
@@ -31,7 +29,7 @@ export function SertifikaKartiVeIndir({
   return (
     <div>
       <div ref={sertifikaRef}>
-        <SertifikaKarti ad={ad} kursSatiri={kursSatiri} tarih={tarih} id={id} arkaPlan={arkaPlan} altinTema={altinTema} />
+        <SertifikaKarti ad={ad} tarih={tarih} id={id} arkaPlan={arkaPlan} altinTema={altinTema} />
       </div>
       <div className="print:hidden mt-5 flex justify-center">
         {/* Bu, /certificate/[id] gibi herkese açık doğrulama sayfalarında

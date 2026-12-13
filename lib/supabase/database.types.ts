@@ -224,36 +224,6 @@ export type Database = {
         }
         Relationships: []
       }
-      login_ip_log: {
-        Row: {
-          city: string | null
-          country: string | null
-          created_at: string
-          id: string
-          ip_address: unknown
-          user_agent: string | null
-          user_id: string
-        }
-        Insert: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          id?: string
-          ip_address?: unknown
-          user_agent?: string | null
-          user_id: string
-        }
-        Update: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          id?: string
-          ip_address?: unknown
-          user_agent?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
       mini_quiz_results: {
         Row: {
           correct_count: number

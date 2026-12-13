@@ -9,7 +9,7 @@ import { UNITE_BASLIKLARI } from "@/lib/content/uniteler";
 import { uniteTamamlandiMi, pratikTamamlandiMi, mulakatTamamlandiMi } from "@/lib/progress/sertifika";
 import { useProgress } from "@/components/progress/ProgressProvider";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { SertifikaKarti } from "@/components/certificate/SertifikaKarti";
+import { SertifikaKarti, sertifikaGorseli } from "@/components/certificate/SertifikaKarti";
 import { SertifikaPaylasButonlari } from "@/components/certificate/SertifikaPaylasButonlari";
 import { SertifikaIndirButonu } from "@/components/print/SertifikaIndirButonu";
 import { KART_SINIFI } from "@/lib/ui/kart";
@@ -41,15 +41,6 @@ function baslikVeGeriLink(turu: SertifikaTuru): { baslik: string; geriLink: stri
     return { baslik: "Mülakat", geriLink: "/mulakat/", geriMetin: "Mülakat sayfasına dön" };
   }
   return { baslik: "Büyük Sertifika", geriLink: "/", geriMetin: "Ana sayfaya dön" };
-}
-
-function kursSatiriUret(turu: SertifikaTuru): string {
-  if (turu.tip === "tumu") {
-    return "Has successfully completed the entire SQLCODEX curriculum — Learn, Practical, and Interview.";
-  }
-  const ek =
-    turu.tip === "unite" ? `Unit ${turu.uniteId} course.` : turu.tip === "pratik" ? "Practical Section." : "Interview Section.";
-  return `Has successfully completed the SQLCODEX ${ek}`;
 }
 
 export function SertifikaSayfasi({ tur }: { tur: string }) {
@@ -173,10 +164,9 @@ export function SertifikaSayfasi({ tur }: { tur: string }) {
       <div ref={sertifikaRef}>
         <SertifikaKarti
           ad={ilerleme.kullaniciAdi}
-          kursSatiri={kursSatiriUret(turu)}
           tarih={kayit.tarih}
           id={kayit.displayCode}
-          arkaPlan={turu.tip === "tumu" ? "/sertifika-arka-plan-tumu.png" : "/sertifika-arka-plan.png"}
+          arkaPlan={sertifikaGorseli(tur)}
           altinTema={turu.tip === "tumu"}
         />
       </div>

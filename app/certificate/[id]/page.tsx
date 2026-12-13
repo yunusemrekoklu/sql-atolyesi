@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { sertifikaBecerileriniGetir } from "@/lib/certificate/beceriler";
 import { SertifikaKartiVeIndir } from "@/components/certificate/SertifikaKartiVeIndir";
+import { sertifikaGorseli } from "@/components/certificate/SertifikaKarti";
 import { SITE_URL } from "@/lib/site";
 
 // Sertifika içeriği bir kez verilince değişmiyor — build anında bilinmeyen
@@ -42,7 +43,7 @@ export async function generateMetadata({
   const baslik = beceriler?.baslik ?? sertifika.cert_type;
   const tamBaslik = `${sertifika.recipient_name} — ${baslik} Sertifikası`;
   const aciklama = `${sertifika.recipient_name}, SQLCODEX'te ${baslik} bölümünü başarıyla tamamladı.`;
-  const gorsel = sertifika.cert_type === "tumu" ? "/sertifika-arka-plan-tumu.png" : "/sertifika-arka-plan.png";
+  const gorsel = sertifikaGorseli(sertifika.cert_type);
 
   return {
     title: tamBaslik,
@@ -80,10 +81,9 @@ export default async function CertificatePage({
     <div className="mx-auto w-full max-w-3xl px-4 py-16 print:max-w-none print:p-0">
       <SertifikaKartiVeIndir
         ad={sertifika.recipient_name}
-        kursSatiri={beceriler.kursSatiri}
         tarih={tarih}
         id={sertifika.display_code}
-        arkaPlan={sertifika.cert_type === "tumu" ? "/sertifika-arka-plan-tumu.png" : "/sertifika-arka-plan.png"}
+        arkaPlan={sertifikaGorseli(sertifika.cert_type)}
         altinTema={sertifika.cert_type === "tumu"}
         dosyaAdi={`sqlcodex-sertifika-${sertifika.cert_type}.pdf`}
       />

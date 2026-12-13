@@ -1,9 +1,8 @@
 interface SertifikaKartiProps {
   ad: string;
-  kursSatiri: string;
   tarih: string;
   id: string;
-  arkaPlan?: string;
+  arkaPlan: string;
   altinTema?: boolean;
 }
 
@@ -13,22 +12,21 @@ const ALTIN_METIN_STIL = {
   WebkitTextStroke: "0.035em #806c00",
 } as const;
 
+/** Her sertifika türünün kendi şablonu var (cert_type ile aynı dosya adı). */
+export function sertifikaGorseli(tur: string): string {
+  return `/sertifikalar/${tur}.png`;
+}
+
 /**
- * Arka plan görseline (public/sertifika-arka-plan.png) yüzde bazlı metin
- * bindirme yapar. Şablonda isim/kurs satırı/tarih/ID alanları noktalı
- * çizgilerle bırakılmış — dördü de burada koddan yazılıyor. Konumlar
- * public/sertifika-arka-plan.png (2000x1414) üzerinde piksel ölçümüyle
- * kalibre edildi; img tam genişlikte render edildiği için yüzdeler farklı
- * ekran boyutlarında da doğru hizalanır.
+ * Şablon görseline yüzde bazlı metin bindirme yapar. Kurs satırı ve
+ * "EARNED ON:" / "ID:" etiketleri görselde basılı; koddan yalnızca ad, tarih
+ * ve ID yazılıyor. Konumlar 2000x1414 görsel üzerinde piksel ölçümüyle
+ * kalibre edildi.
  */
-export function SertifikaKarti({
-  ad,
-  kursSatiri,
-  tarih,
-  id,
-  arkaPlan = "/sertifika-arka-plan.png",
-  altinTema = false,
-}: SertifikaKartiProps) {
+export function SertifikaKarti({ ad, tarih, id, arkaPlan, altinTema = false }: SertifikaKartiProps) {
+  const altBilgiSinifi = `font-open-sans absolute -translate-y-1/2 whitespace-nowrap ${altinTema ? "font-semibold" : "text-stone-600"}`;
+  const altinStil = altinTema ? ALTIN_METIN_STIL : {};
+
   return (
     <div className="sertifika-yazdir-alani relative mx-auto w-full max-w-3xl [container-type:inline-size]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,25 +39,12 @@ export function SertifikaKarti({
         {ad}
       </p>
 
-      <p
-        className={`font-open-sans absolute inset-x-0 text-center italic ${altinTema ? "font-semibold" : "text-stone-700"}`}
-        style={{ top: "63%", fontSize: "1.85cqw", ...(altinTema ? ALTIN_METIN_STIL : {}) }}
-      >
-        {kursSatiri}
+      <p className={altBilgiSinifi} style={{ top: "80.2%", left: "27%", fontSize: "1.5cqw", ...altinStil }}>
+        {tarih}
       </p>
 
-      <p
-        className={`font-open-sans absolute ${altinTema ? "font-semibold" : "text-stone-600"}`}
-        style={{ top: "79.4%", left: "16.6%", fontSize: "1.5cqw", ...(altinTema ? ALTIN_METIN_STIL : {}) }}
-      >
-        <span className="font-semibold">EARNED ON:</span> {tarih}
-      </p>
-
-      <p
-        className={`font-open-sans absolute ${altinTema ? "font-semibold" : "text-stone-600"}`}
-        style={{ top: "82.1%", left: "16.6%", fontSize: "1.5cqw", ...(altinTema ? ALTIN_METIN_STIL : {}) }}
-      >
-        <span className="font-semibold">ID:</span> {id}
+      <p className={altBilgiSinifi} style={{ top: "82.95%", left: "19.6%", fontSize: "1.5cqw", ...altinStil }}>
+        {id}
       </p>
     </div>
   );
